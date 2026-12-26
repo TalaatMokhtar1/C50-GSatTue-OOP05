@@ -49,6 +49,29 @@
             //      لو استخدمنا Shallow Copy تعديل العنوان هيبوظ عنوان الشحنة الأصلية، أما مع Deep Copy فالأصل بيفضل محمي وسليم.
             #endregion
 
+            #region Question 3
+            // a) What is a static field, and how is it different from an instance field?
+            // b) What is a static method? Can a static method directly access instance members?
+            // c) What is a static constructor, and when is it executed?
+            // d) What is a static class? Can you create an object from a static class?
+
+            // a)
+            //    - ال static field ده متغير تابع للكلاس نفسه ومشترك بين كل ال objects (نسخة واحدة بس في الميموري زي TotalShipmentsCreated).
+            //    - أما ال instance field فده تابع لكل object لوحده، وكل object جديد بيكون ليه نسخته الخاصة من القيمة (زي Weight و TrackingCode).
+
+            // b)  
+            //    - ال static method هي method تابعة للكلاس نفسه وبنناديها باسم الكلاس مباشرة من غير ما نعمل object (زي Shipment.GetTotalShipmentsCreated()).
+            //    - لأ، مينفعش توصل مباشرة لل instance members لأنها بتشتغل من غير object محدد (مفيش this).
+
+            // c) 
+            //    - هو constructor خاص (بدون access modifier وبدون parameters) بيستخدم لتهيئة ال static fields مرة واحدة بس.
+            //    - بيتنفذ تلقائياً مرة واحدة بس طول عمر البرنامج قبل أول استخدام للكلاس (سواء قبل أول object أو أول استدعاء ل static member)، وممنوع نناديه يدوي.
+
+            // d) 
+            //    - هو كلاس بيحتوي على static members فقط وبيستخدم ك Helper أو Utilities (زي DeliveryUtilities).
+            //    - لأ ممنوع تعمل منه object ب new وممنوع أي كلاس يورث منه.
+            #endregion
+
 
         }
     }

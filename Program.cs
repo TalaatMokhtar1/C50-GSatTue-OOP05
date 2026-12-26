@@ -22,6 +22,34 @@
             //    - نسخ ال Object: بيتكريت object جديد خالص في ال Heap بعنوان (Identity) مختلف وبياخد نسخة من البيانات (Object State).
 
             #endregion
+            #region Question 2
+            // a) What is a Shallow Copy?
+            // b) What is a Deep Copy?
+            // c) What happens to reference-type members when a Shallow Copy is created?
+            // d) What happens to reference-type members when a Deep Copy is created?
+            // e) Give one situation where Deep Copy would be safer than Shallow Copy.
+
+            // a) إيه هو ال Shallow Copy؟
+            //    - نسخ سطحي لل Object (عادةً باستخدام MemberwiseClone()): بيعمل object جديد وينسخ قيم ال Value Types زي ما هي،
+            //      لكن بالنسبة لل Reference-Type members بينسخ ال Reference (العنوان) بتاعها بس مش بيعمل منها نسخ جديدة.
+
+            // b) إيه هو ال Deep Copy؟
+            //    - نسخ عميق وكامل لل Object: بيعمل object جديد وكمان بيعمل نسخ جديدة مستقلة لكل ال Reference-Type members اللي جواه،
+            //      بحيث النسخة تبقى منفصلة 100% عن الأصل.
+
+            // c) 
+            //    - الأصل والنسخة بيفضلوا مشاركين نفس ال Reference لنفس ال Object الداخلي (زي DeliveryAddress)،
+            //      فلو عدلت العنوان من النسخة هيتغير في الأصل كمان.
+
+            // d) 
+            //    - بيتعمل object داخلي جديد (new DeliveryAddress) للنسخة، فلو عدلت العنوان في النسخة الأصل مبيتأثرش خالص.
+
+            // e) 
+            //    - لما نكون بنعمل نسخة من شحنة (Shipment) عشان نعدل عنوان التوصيل بتاعها لشحنة تانية أو نعمل عليها تجربة (Draft)،
+            //      لو استخدمنا Shallow Copy تعديل العنوان هيبوظ عنوان الشحنة الأصلية، أما مع Deep Copy فالأصل بيفضل محمي وسليم.
+            #endregion
+
+
         }
     }
 }

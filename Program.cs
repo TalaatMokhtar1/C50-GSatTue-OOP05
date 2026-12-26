@@ -72,6 +72,24 @@
             //    - لأ ممنوع تعمل منه object ب new وممنوع أي كلاس يورث منه.
             #endregion
 
+            #region Question 4
+            // a) What is an Extension Method?
+            // b) What keyword must be used in the first parameter of an extension method?
+            // c) Where must an extension method be declared?
+            // d) Can an extension method access private members of the class it extends?
+
+            // a)
+            //    - هي طريقة بنضيف بيها methods جديدة لنوع أو كلاس موجود بالفعل من غير ما نعدل الكود الأصلي بتاعه ومن غير ما نعمل inheritance منه.
+
+            // b)
+            //    - كلمة this (زي: public static string GetSummary(this Shipment shipment)).
+
+            // c) 
+            //    - لازم تكون static method ومتعرفة جوا top-level static class (زي ShipmentExtensions).
+
+            // d) 
+            //    - لأ، متقدرش توصل لل private members لأنها في الحقيقة method خارجية وبتشوف بس ال members المتاحة (زي public أو internal في نفس المشروع).
+            #endregion
 
         }
     }

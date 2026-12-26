@@ -91,6 +91,27 @@
             //    - لأ، متقدرش توصل لل private members لأنها في الحقيقة method خارجية وبتشوف بس ال members المتاحة (زي public أو internal في نفس المشروع).
             #endregion
 
+            #region Question 5
+            // a) What is a Partial Class?
+            // b) Why would a developer split one class into multiple files?
+            // c) What is a Partial Method?
+            // d) What happens if a declared partial method has no implementation?
+
+            // a)
+            //    - هو كلاس واحد متقسم على أكتر من ملف .cs باستخدام كلمة partial، وال Compiler بيجمعهم مع بعض ككلاس واحد وقت ال Build (زي Shipment.cs و Shipment.Tracking.cs).
+
+            // b) 
+            //    1- عشان لو الكلاس كبير يتنظم حسب الوظيفة (زي فصل كود التتبع في Shipment.Tracking.cs) فيبقى أسهل في القراءة والصيانة.
+            //    2- عشان أكتر من مبرمج يقدروا يشتغلوا على نفس الكلاس في نفس الوقت من غير تعارض (وكمان لفصل الكود المولد تلقائياً عن كود المبرمج).
+
+            // c) 
+            //    - هي method بتتعرف ال signature بتاعتها في جزء من ال partial class (بوجود كلمة partial)، وممكن يتكتب تنفيذها في جزء تاني من نفس الكلاس.
+
+            // d) 
+            //    - ال Compiler بيشيل التعريف بتاعها وبيشيل أي استدعاء ليها تلقائياً وقت ال Compile من غير ما يطلع أي Error ولا يأثر على الأداء.
+            #endregion
+
+
         }
     }
 }

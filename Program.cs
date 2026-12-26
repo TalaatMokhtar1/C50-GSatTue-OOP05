@@ -111,7 +111,171 @@
             //    - ال Compiler بيشيل التعريف بتاعها وبيشيل أي استدعاء ليها تلقائياً وقت ال Compile من غير ما يطلع أي Error ولا يأثر على الأداء.
             #endregion
 
+            #region Question 12
+            // 11 - Main() Checklist (Assignment 05 + All Assignment 04 functionality)
 
+            DeliveryUtilities.PrintSystemTitle();
+
+            int initialCount = Shipment.GetTotalShipmentsCreated();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Creating Shipments...");
+            DeliveryUtilities.PrintSeparator();
+
+            StandardShipment standardShipment = new StandardShipment(
+                "SH001",
+                "Laptop",
+                3,
+                80,
+                "Cairo",
+                "Tahrir Street",
+                15,
+                "In Transit");
+            Console.WriteLine("Standard Shipment Created");
+
+            ExpressShipment expressShipment = new ExpressShipment(
+                "SH002",
+                "Mobile Phone",
+                2,
+                60,
+                "Mansoura",
+                "Hay El-Gamaa Street",
+                50,
+                30,
+                "Out For Delivery");
+            Console.WriteLine("Express Shipment Created");
+
+            InternationalShipment internationalShipment = new InternationalShipment(
+                "SH003",
+                "Television",
+                8,
+                120,
+                "Alexandria",
+                "Corniche Street",
+                22,
+                "Germany",
+                100,
+                "Delivered");
+            Console.WriteLine("International Shipment Created");
+
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            // 1. Object Copying (Reference Assignment vs CopyShipment)
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Object Copying");
+            DeliveryUtilities.PrintSeparator();
+
+            Shipment assignedShipment = standardShipment;
+            Console.WriteLine($"Original Shipment : {standardShipment.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment : {assignedShipment.TrackingCode}");
+            Console.WriteLine($"Same Object : {object.ReferenceEquals(standardShipment, assignedShipment)}");
+
+            Shipment copiedByMethod = standardShipment.CopyShipment();
+            Console.WriteLine($"CopyShipment Same Object : {object.ReferenceEquals(standardShipment, copiedByMethod)}");
+
+            // 2. Shallow Copy
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Shallow Copy");
+            Console.WriteLine("------------------------------------------");
+
+            Shipment shallowCopy = standardShipment.ShallowCopy();
+            Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            Console.WriteLine("Changing copied shipment address...");
+            shallowCopy.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            Console.WriteLine($"Same DeliveryAddress Object : {object.ReferenceEquals(standardShipment.Destination, shallowCopy.Destination)}");
+
+            // إرجاع العنوان الأصلي إلى Cairo قبل تجربة ال Deep Copy
+            standardShipment.Destination.City = "Cairo";
+
+            // 3. Deep Copy
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Deep Copy");
+            Console.WriteLine("------------------------------------------");
+
+            Shipment deepCopy = standardShipment.DeepCopy();
+            Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
+            Console.WriteLine("Changing copied shipment address...");
+            deepCopy.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address : {standardShipment.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
+            Console.WriteLine($"Same DeliveryAddress Object : {object.ReferenceEquals(standardShipment.Destination, deepCopy.Destination)}");
+
+            // 4. Extension Methods
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Extension Methods");
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine(standardShipment.GetSummary());
+            Console.WriteLine(expressShipment.GetSummary());
+            Console.WriteLine(internationalShipment.GetSummary());
+            Console.WriteLine($"SH001 Is Delivered : {standardShipment.IsDelivered()}");
+            Console.WriteLine($"SH003 Is Delivered : {internationalShipment.IsDelivered()}");
+
+            // 5. Tracking Status (Partial Class + Partial Method)
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Tracking Status");
+            DeliveryUtilities.PrintSeparator();
+
+            standardShipment.UpdateTrackingStatus("Out For Delivery");
+
+            // 6. Static Utilities
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Static Utilities");
+            DeliveryUtilities.PrintSeparator();
+
+            DeliveryUtilities.PrintSystemTitle("Delivery Center");
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+
+            // 7. Partial Method
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Partial Method");
+            DeliveryUtilities.PrintSeparator();
+
+            standardShipment.UpdateTrackingStatus("Delivered");
+
+           
+            Driver driver = new Driver(1, "Ahmed Mohamed", "01012345678");
+            DeliveryCenter center = new DeliveryCenter("Cairo Main Center");
+            center.Driver = driver;
+
+            center.AddShipment(standardShipment);
+            center.AddShipment(expressShipment);
+            center.AddShipment(internationalShipment);
+
+            Console.WriteLine();
+            center.PrintAllShipments();
+            Console.WriteLine();
+            center.PrintTrackingStatuses();
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Insurance (Using IInsurable[])");
+            DeliveryUtilities.PrintSeparator();
+            IInsurable[] insurables = { standardShipment, expressShipment, internationalShipment };
+            foreach (IInsurable item in insurables)
+            {
+                DeliveryReport.PrintInsurance(item);
+            }
+
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Tracking Status (Using ITrackable[])");
+            DeliveryUtilities.PrintSeparator();
+            ITrackable[] trackables = { standardShipment, expressShipment, internationalShipment };
+            foreach (ITrackable item in trackables)
+            {
+                DeliveryReport.PrintShipment(item);
+            }
+
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Assignment Completed");
+            DeliveryUtilities.PrintSeparator();
+            #endregion
         }
     }
 }
